@@ -1,0 +1,10 @@
+.app-shell { min-height: 100vh; background: #f6f7fb; color: #1f2937; }
+.topbar { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: #111827; color: #fff; flex-wrap: wrap; }
+.brand-link { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav a { color: #d1d5db; text-decoration: none; padding: 0.35rem 0.5rem; border-radius: 4px; }
+.nav a.active, .nav a:hover { color: #fff; background: #374151; }
+.content { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.user-area { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.user-badge { font-size: 0.9rem; color: #e5e7eb; }
+button.small { padding: 0.35rem 0.7rem; font-size: 0.9rem; }

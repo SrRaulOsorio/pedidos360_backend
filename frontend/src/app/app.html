@@ -1,0 +1,29 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <a routerLink="/perfil" class="brand-link">PEDIDOS360</a>
+    </div>
+
+    <nav class="nav" *ngIf="auth.getToken(); else guestNav">
+      <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+      <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+      <a routerLink="/productos" routerLinkActive="active">Productos</a>
+      <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
+      <a *ngIf="auth.currentUser()?.role === 'cliente'" routerLink="/pedidos/nuevo" routerLinkActive="active">Nuevo pedido</a>
+    </nav>
+    <ng-template #guestNav>
+      <nav class="nav">
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+      </nav>
+    </ng-template>
+
+    <div class="user-area" *ngIf="auth.currentUser() as user">
+      <span class="user-badge">{{ user.name }} ({{ user.role }})</span>
+      <button class="secondary small" (click)="logout()">Salir</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>
